@@ -1,36 +1,33 @@
 body{
-    margin: 0; /*enlève les marges autour*/
-    min-height: 100vh; 
-    background-image: url(../img/bg.jpg); /*le background est une image*/
-    background-size: cover; /*l'image prend tout l'espace*/
-    position: relative;
-    overflow: hidden; /*ce qui dépasse du body est caché*/
-}
-
-#compteur{
     margin: 0;
-    font-size: 32px ;
-    font-weight: 700;
-    color: white;
+    background-image: url(../img/accueil.jpg);
+    height: 100vh;
+    background-size: cover; /* l'image remplit tout, quitte à être un peu coupée */
+    background-position: center; /* garde le centre (le temple) visible */
+    background-repeat: no-repeat;
+    position: relative;
 }
 
-#piece{
-    position: absolute; /*place la pièce par rapport à son parent, sans cela le déplacement ne marche plus*/
-   
+
+#button{
+    position: absolute;
+    left:45%;
+    top:55%;
+    font-size: large;
+    font-family: "Fredoka", sans-serif;
+    background-color: rgb(240, 240, 6);
+    color: black;
+    border-radius: 5px;
+    padding: 10px;
 
 }
 
-#soucoupe{
-    position: absolute; /*place la soucoupe par rapport à son parent, sans cela le déplacement ne marche plus*/
+#button:hover{
+    text-decoration: underline;
+    background-color: orange;
+    transition: ease-in;
 }
 
-#cercle-curseur {
-    position: fixed; /*se positionne par rapport à la fenêtre*/
-    width: 60px;
-    height: 60px;
-    border: 3px solid yellow;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 5;
-  
+#pop-up{
+    
 }
