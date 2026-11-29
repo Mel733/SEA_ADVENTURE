@@ -1,4 +1,28 @@
+html{
+ font-size: 100%;
+}
+
+h1{
+    position: absolute;
+    z-index: 2;
+    left:38%;
+    top: 150px;
+    font-family: "Carter One", sans-serif;
+    color: rgb(8, 73, 184);
+    font-size: 3rem;
+     -webkit-text-stroke: 1px rgb(255, 183, 0);
+
+}
+
+#logo{
+ position: absolute;
+  left:40%;
+  top:10px;
+  z-index: 1;
+}
+
 body{
+    font-family: "Fredoka", sans-serif;
     margin: 0;
     background-image: url(../img/accueil.jpg);
     height: 100vh;
@@ -6,28 +30,107 @@ body{
     background-position: center; /* garde le centre (le temple) visible */
     background-repeat: no-repeat;
     position: relative;
+   
 }
 
 
-#button{
-    position: absolute;
-    left:45%;
-    top:55%;
+#buttonChoix, #buttonParametre, #jouer{
+    font-family: inherit;
+    height: 50px;
+    width: 200px;
     font-size: large;
-    font-family: "Fredoka", sans-serif;
     background-color: rgb(240, 240, 6);
     color: black;
     border-radius: 5px;
     padding: 10px;
-
-}
-
-#button:hover{
-    text-decoration: underline;
-    background-color: orange;
-    transition: ease-in;
-}
-
-#pop-up{
+    border: 3px solid white;
     
 }
+
+#buttonChoix:hover,#buttonParametre:hover, .btn-jeux:hover, #jouer:hover{
+    text-decoration: underline;
+    background-color: orange;
+    transition:  0.3s ease-in;
+}
+
+#pop-up, #parametre{
+    position: absolute;
+    width: 600px;
+    height: 400px;
+    background: rgb(8, 73, 184);
+    border: 3px solid white;
+    left:50px;
+    bottom: 10px;
+    
+   
+}
+
+.btn-jeux{
+    background-color: rgb(240, 240, 6);
+    color: black;
+    border-radius: 5px;
+    padding: 15px;
+    border: 3px solid white;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+   
+   
+}
+
+#fermerChoix, #fermerParametre{
+    position: absolute;
+    left:93%;
+    background-color: yellow;
+}
+
+#fermerChoix:hover, #fermerParametre:hover{
+    background-color: orange;
+}
+
+
+p{
+    color: white;
+    width: 200px;
+    height: 150px;
+    font-size: 1rem;
+    text-align: center; 
+}
+
+#conteneur{
+    display: flex;
+   justify-content: space-around;
+   margin-top: 160px;
+   
+}
+
+#jeux1, #jeux2{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+   
+    
+}
+
+#menu{
+    display: flex;
+    flex-direction: column;
+    padding-top: 350px;
+    padding-left: 45%;
+    gap: 10px;
+  
+    
+}
+
+
+#entree {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(10px);
+  display: flex;
+  padding-top: 500px;
+  padding-left: 45%;
+  transition:backdrop-filter 1s ;
+}
+
