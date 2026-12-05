@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="asset/css/style.css">
+    <link rel="stylesheet" href="../style/css/style.css">
    
 </head>
 <body>
@@ -15,7 +15,7 @@
         <button id="jouer">Jouer</button>
     </div>
     <h1>SEA ADVENTURE</h1>
-    <img src="asset/img/logo.png" id="logo" alt="logo avec un requin et des vague" width="300px" height="300px">
+    <img src="../../public/img/logo.png" id="logo" alt="logo avec un requin et des vague" width="300px" height="300px">
   <div id="menu">
     <button id="buttonChoix" type="button" aria-label="Bouton menant à une boite de dialogue pour choisir son jeux">Choisissez votre jeu</button>
     <button id="buttonParametre" type="button" aria-label="Boutons des paramètres">Paramètres</button>
@@ -28,11 +28,15 @@
         </form>
         <div id="conteneur">
         <div id="jeux1">
+            <h2>SEA TRACKER</h2>
+            <img id="logoTracker" src="../../public/img/sea_tracker.png" alt="logo du jeux sea tracker avec le megalodon, le sous marin et les collactible" width="150px" height="150px">
            <p>Un jeu dont le but est de ramasser le plus de collectible..Mais attention le mégalodon fera tout pour vous en empêcher et ira de plus en plus vite.</p>
             <a href="tracker.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Sea Tracker</a>
         </div>
 
         <div id="jeux2">
+            <h2>SEA BLASTER</h2>
+            <img id="logoBlaster" src="../../public/img/sea_blaster.png" alt="logo du jeux sea blaster avec le mégalodon et le sous marin qui tire des torpilles" width="150px" height="150px">
             <p>Un jeu dont le but sera de tuer le plus de mégalodon grâce à vos torpilles.</p>
             <a href="laser.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Blaster">Sea Blaster</a>
         </div>
@@ -42,10 +46,11 @@
      <dialog id="parametre">
         <form method="dialog">
               <button type="submit" id="fermerParametre" aria-label="Bouton pour fermer la boite de dialogue">&#10005;</button>
+              <p></p>
         </form>
      </dialog>
 
 
-    <script src="asset/js/app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

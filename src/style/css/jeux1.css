@@ -1,0 +1,119 @@
+
+
+html{
+    font-size: 100%;
+}
+
+.fond{
+    position: fixed;  /* sort du flux, reste collé à la fenêtre */
+    inset: 0;         /* raccourci : top, right, bottom, left à 0 (prend tout l'écran) */
+    z-index: -1;      /* passe derrière le reste (z-index : ordre d'empilement) */
+    background-size: cover;
+    opacity: 0; /*invisible*/
+    transition: opacity 1s ease-in-out;
+}
+
+
+
+.fond.visible {
+    opacity: 1; /*visible*/
+}
+
+
+#fond1{
+    background-image: url(../../../public/img/paysage_vide.jpg); /*le background est une image*/
+}
+
+#fond2{
+    background-image: url(../../../public/img/paysage.jpg);
+}
+
+#fond3{
+    background-image: url(../../../public/img/pirate.jpg);
+}
+
+body,#fond1, #fond2, #fond3, #fondBlaster{
+    font-family: "Fredoka", sans-serif;
+    margin: 0; /*enlève les marges autour*/
+    cursor: url(../../../public/img/submarine.png) 36 36, auto;
+   
+}
+
+body{
+     overflow-x: hidden
+}
+
+
+#compteur{
+   
+    position: relative;
+    font-weight: 700;
+    margin-left: 10px;
+    font-size: 32px ;
+    font-weight: 700;
+    color: white;
+    z-index: 1;
+}
+
+.collectible{
+    position: absolute; /*place les collectibles par rapport à son parent, sans cela le déplacement ne marche plus*/
+}
+
+#requin{
+    position: absolute; /*place le requin par rapport à son parent, sans cela le déplacement ne marche plus*/
+}
+
+#perdu{
+    position: absolute;
+    width: 350px;
+    height: 100px;
+    background: rgb(8, 73, 184);
+    border: 3px solid white;
+    left:50px;
+    bottom: 10px;
+}
+
+
+.btn-jeux{
+    background-color: rgb(240, 240, 6);
+    color: black;
+    border-radius: 5px;
+    padding: 15px;
+    border: 3px solid white;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+  
+   
+   
+}
+
+.btn-jeux:hover{
+     text-decoration: underline;
+    background-color: orange;
+    transition:  0.3s ease-in;
+}
+
+#btn{
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-around;
+    
+}
+
+#score{
+    text-align: center;
+    font-size: 1rem;
+  
+}
+
+
+
+#fondBlaster{
+    background-image: url(../../../public/img/fond_boucle.jpg);
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+   
+     
+    
+}

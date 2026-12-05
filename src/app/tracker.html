@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style/css/jeux1.css">
+</head>
+<body>
+    <dialog id="perdu">
+      <form method="dialog" >
+         <div id="score"></div>
+         <div id="btn">
+            <a href="tracker.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Rejouez</a>
+            <a href="index.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Quitter</a>
+        </div>
+     </form>
+    </dialog>
+
+
+     <div id="fond1" class="visible fond"></div> 
+    <div id="fond2" class ="fond"></div> 
+    <div id="fond3" class="fond"></div>
+ 
+    <span id="compteur">Score : </span>
+    <img id="requin" src="../../../public/img/shark.svg" alt="un requin" height="120px" width="120px">
+    <script src="jeux1.js"></script>
+</body>
+</html>

@@ -2,29 +2,41 @@ html{
  font-size: 100%;
 }
 
+
+h2{
+    top: 100px;
+}
+
+
 h1{
-    position: absolute;
-    z-index: 2;
     left:38%;
     top: 150px;
-    font-family: "Carter One", sans-serif;
-    color: rgb(8, 73, 184);
     font-size: 3rem;
-     -webkit-text-stroke: 1px rgb(255, 183, 0);
+}
 
+h1,h2{
+   position: absolute;
+   z-index: 2;
+   -webkit-text-stroke: 1px rgb(255, 183, 0);
+   color: rgb(8, 73, 184);
+   font-family: "Carter One", sans-serif;
 }
 
 #logo{
  position: absolute;
   left:40%;
   top:10px;
-  z-index: 1;
+ 
+}
+
+#logoTracker, #logoBlaster, #logo{
+    z-index: 1;
 }
 
 body{
     font-family: "Fredoka", sans-serif;
     margin: 0;
-    background-image: url(../img/accueil.jpg);
+    background-image: url(../../../public/img/accueil.jpg);
     height: 100vh;
     background-size: cover; /* l'image remplit tout, quitte à être un peu coupée */
     background-position: center; /* garde le centre (le temple) visible */
@@ -32,7 +44,6 @@ body{
     position: relative;
    
 }
-
 
 #buttonChoix, #buttonParametre, #jouer{
     font-family: inherit;
@@ -100,7 +111,7 @@ p{
 #conteneur{
     display: flex;
    justify-content: space-around;
-   margin-top: 160px;
+  
    
 }
 
@@ -131,6 +142,6 @@ p{
   display: flex;
   padding-top: 500px;
   padding-left: 45%;
-  transition:backdrop-filter 1s ;
+  transition:backdrop-filter 0.5s ;
 }
 
