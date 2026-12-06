@@ -138,6 +138,9 @@ function blaster(){
     let sourisY = 0;
     let boucleCreation;
     let partieFinie = false;
+    
+    
+    
 
 
     musique.currentTime = 0;
@@ -220,15 +223,25 @@ function blaster(){
             point =point+ 1;
             compteur.textContent= ("Score : "+point);
             clearInterval(boucleCreation);
-            if(point>45){
+            if(point>100){
+
+               boucleCreation = setInterval(creerRequin, 200);
+            }
+            if(point>75){
+
+               boucleCreation = setInterval(creerRequin, 250);
+            }else if(point>45){
+
                 boucleCreation = setInterval(creerRequin, 300);
             }
             else if(point>30){
+
             boucleCreation =  setInterval(creerRequin, 500);
-            }else if (point>20){
+            }else if (point>15){
+
             boucleCreation =  setInterval(creerRequin, 1000);
             } else if (point>=0){
-                
+
             boucleCreation =  setInterval(creerRequin, 2000);
             }
             requin.remove();
@@ -253,7 +266,7 @@ function blaster(){
 
 
     function creerRequin(){
-        let gaucheRequin = 0;
+       
         const requin = document.createElement("img");
         requin.classList.add("requin");
         requin.src = `../../public/img/shark.svg`;
@@ -264,14 +277,33 @@ function blaster(){
         requin.style.transform = "scaleX(-1)";
         requin.style.right = 0 + "px";
         requin.style.top = Math.random() * (window.innerHeight - 150) + "px";
+         let gaucheRequin = 0;
+         let pas = 2;
+         if(point>100){
+            pas = 7;
+         }
+         else if(point>75){
+            pas = 6
+         } else if(point>45){
+               pas = 5;
+            }
+            else if(point>30){
+
+              pas=4;
+            }else if (point>15){
+             pas = 3;
+            }
 
         function deplacerRequin(){
+           
             if(partieFinie){
                 clearInterval(boucleDeplacement);
                 clearInterval(boucle);
                 return;
             }
-            gaucheRequin = gaucheRequin + 2;
+
+           
+            gaucheRequin = gaucheRequin + pas;
             requin.style.right = gaucheRequin + "px";
             if(gaucheRequin>window.innerWidth){
             
