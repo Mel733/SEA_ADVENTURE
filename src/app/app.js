@@ -33,10 +33,3 @@ fermerChoix.addEventListener("click", ()=>{
   
 })
 
-bouttonParametre.addEventListener("click",()=>{
-  parametre.showModal()
-})
-
-fermerParametre.addEventListener("click",()=>{
-  parametre.onclose()
-})

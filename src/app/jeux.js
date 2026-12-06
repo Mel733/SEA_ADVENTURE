@@ -1,0 +1,312 @@
+`use strict`
+
+
+function tracker(){
+    const compteurTracker = document.getElementById("compteur");
+    const requinTracker = document.getElementById("requin");
+    const boucleTracker = setInterval(tracker, 20);   //appelle tracker toutes les 0.020 sec
+
+    const musique_perdu = new Audio("../../public/mp3/game_over_sound.mp3");
+    const sound_item = new Audio("../../public/mp3/item_pick.mp3");
+    const musique = new Audio("../../public/mp3/shark-attack.mp3");
+
+    const collectible = document.createElement("img");
+    const fondNiveau1 = document.getElementById("fond1");
+    const fondNiveau2 = document.getElementById("fond2");
+    const fondNiveau3 = document.getElementById("fond3");
+    const perdu = document.getElementById("perdu");
+    const score = document.getElementById("score");
+
+
+    collectible.alt = "Une image d'un collectible tiré aléatoirement"
+
+    collectible.classList.add("collectible")
+    collectible.style.width = 50 + "px"
+    collectible.style.height = 50 + "px"
+
+    let point = 0;
+    let sourisX = 0;
+    let sourisY = 0;
+    let x = 0;
+    let y = 0;
+    let jeuActif = false;
+    let vitesse = 0.05;
+
+    musique.currentTime = 0;
+    musique.loop = true;
+    musique.volume = 0.3;
+    musique.play();
+    placercollectible();
+
+
+    function placercollectible() {
+        const idCollectible = Math.floor(Math.random() * 5) + 1
+        collectible.src = `../../public/img/collectible/${idCollectible}.png`
+        document.body.appendChild(collectible)
+        collectible.style.left = Math.random() * (window.innerWidth - 150) + "px";
+        collectible.style.top = Math.random() * (window.innerHeight - 150) + "px";
+        //on enlève 150 px pour que la pièce reste dans la page
+    }
+
+
+    function defaite() {
+        let zone = requinTracker.getBoundingClientRect();   //taille et position du requin
+        //si la souris est dans le requin et que le jeu est actif
+        if ((sourisX > zone.left) && (sourisX < zone.right) && (sourisY > zone.top) && (sourisY < zone.bottom) && (jeuActif == true)) {
+            jeuActif = false;
+            clearInterval(boucleTracker);
+            musique.pause();
+            musique_perdu.volume = 0.3;
+            musique_perdu.play();
+            perdu.showModal();
+            document.body.style.cursor = "pointer"
+            score.textContent = "Perdu ton score est de " + point;
+            score.style.color = "white";
+        }
+    }
+
+
+
+
+    function tracker() {
+        //le requin avance d'une partie (vitesse) de l'écart avec la souris
+        x = x + (sourisX - x) * vitesse;
+        y = y + (sourisY - y) * vitesse;
+        //on enlève la moitié de la taille du requin pour centrer le requin sur la souris
+        requinTracker.style.left = x - (requinTracker.offsetWidth / 2) + "px";
+        requinTracker.style.top = y - (requinTracker.offsetHeight / 2) + "px";
+    if (sourisX < x) {
+        requinTracker.style.transform = "scaleX(-1)";
+    } else {
+        requinTracker.style.transform = "scaleX(1)";
+    }
+
+        defaite();
+    }
+
+
+
+
+
+    document.addEventListener("mousemove", (event) => {
+        sourisX = event.clientX;
+        sourisY = event.clientY;
+    
+    })
+
+
+
+
+    collectible.addEventListener("mouseover", () => {
+        sound_item.volume = 0.2;
+        sound_item.play();
+        point = point + 1;
+        compteurTracker.textContent = ("Score : " + point);
+        placercollectible();
+        if (point > 30) {
+            compteurTracker.textContent = ("Score : " + point);
+            fondNiveau3.classList.add("visible")
+            collectible.src = `asset/img/piece-de-monnaie.png`;
+            vitesse = 0.15
+        } else if (point > 20) {
+            compteurTracker.textContent = ("Score : " + point);
+            fondNiveau2.classList.add("visible");
+            vitesse = 0.1
+        }
+    })
+
+
+    setTimeout(() => {   //après 2 sec, le jeu devient actif
+        jeuActif = true;
+    }, 2000)
+}
+
+
+function blaster(){
+    const fond = document.getElementById("fondBlaster");
+    const compteur = document.getElementById("compteur");
+    const perdu = document.getElementById("perdu");
+    const score = document.getElementById("score");
+    const musique = new Audio("../../public/mp3/shark-attack.mp3");
+    const musique_perdu = new Audio("../../public/mp3/game_over_sound.mp3");
+    const tire = new Audio("../../public/mp3/shoot.mp3");
+    const explosionSon = new Audio("../../public/mp3/explosion.mp3");
+
+    let droiteFond = 0;
+    let point = 0;
+    let sourisX = 0;
+    let sourisY = 0;
+    let boucleCreation;
+    let partieFinie = false;
+
+
+    musique.currentTime = 0;
+    musique.loop = true;
+    musique.volume = 0.3;
+    musique.play()
+
+    function deplacementFond(){
+        droiteFond = droiteFond - 2;
+        fond.style.backgroundPosition = droiteFond + "px";
+    }
+
+    const boucle = setInterval(deplacementFond, 100);
+
+
+    function perdre(){
+    musique.pause();
+    musique_perdu.play();
+    perdu.showModal();
+    partieFinie = true;
+    clearInterval(boucleCreation);
+
+    document.body.style.cursor = "pointer";
+    score.textContent = ("Perdu, votre score est de : "+point);
+    score.style.color ="white";
+    }
+
+
+
+
+
+    document.addEventListener("click",(event)=>{
+        if(partieFinie){
+            return;
+        }
+        tire.volume = 0.2;
+        tire.play();
+        const missile = document.createElement("img");
+    
+        missile.src = `../../public/img/torpille.png`;
+        missile.alt = "image d'une torpille";
+        sourisX = event.clientX;
+        sourisY = event.clientY;
+        missile.style.position = "absolute";
+        missile.style.left = sourisX + "px";
+        missile.style.top = sourisY + "px";
+        document.body.appendChild(missile);
+        let droiteMissile = sourisX;
+
+
+        function deplacerMissile(){
+            if(partieFinie){
+                clearInterval(boucleMissile);
+                return;
+            }
+        droiteMissile = droiteMissile + 2;
+        missile.style.left = droiteMissile + "px";
+
+        const requins = document.querySelectorAll(".requin");
+
+        for (const requin of requins){
+            if(requin){
+            const rectMissile = missile.getBoundingClientRect();
+            const rectRequin = requin.getBoundingClientRect();
+        if((rectMissile.right >rectRequin.left) && (rectMissile.left<rectRequin.right) && (rectMissile.top <rectRequin.bottom) && (rectMissile.bottom>rectRequin.top)){
+            const explosion = document.createElement("img");
+            explosion.src = `../../public/img/explosion.gif`;
+            explosion.alt = "Animation d'une explosion";
+            explosion.style.position ="absolute";
+            explosion.style.left = rectRequin.left + "px";
+            explosion.style.top = rectRequin.top + "px";
+            explosion.style.width = 100 +"px";
+            explosion.style.height = 100 +"px";
+            document.body.appendChild(explosion);
+            explosionSon.volume = 0.1;
+            explosionSon.play();
+            setTimeout(()=>{
+                explosion.remove()
+            },500)
+            point =point+ 1;
+            compteur.textContent= ("Score : "+point);
+            clearInterval(boucleCreation);
+            if(point>45){
+                boucleCreation = setInterval(creerRequin, 300);
+            }
+            else if(point>30){
+            boucleCreation =  setInterval(creerRequin, 500);
+            }else if (point>20){
+            boucleCreation =  setInterval(creerRequin, 1000);
+            } else if (point>=0){
+                
+            boucleCreation =  setInterval(creerRequin, 2000);
+            }
+            requin.remove();
+            missile.remove();
+            clearInterval(boucleMissile)
+        
+            }}
+        }
+
+        
+        
+        
+
+        if(droiteMissile>window.innerWidth){
+        missile.remove();
+            clearInterval(boucleMissile)
+        }
+    }
+    
+        const boucleMissile = setInterval(deplacerMissile, 10)
+    })
+
+
+    function creerRequin(){
+        let gaucheRequin = 0;
+        const requin = document.createElement("img");
+        requin.classList.add("requin");
+        requin.src = `../../public/img/shark.svg`;
+        requin.alt = "Une image d'un mégalodon";
+        requin.style.width= 100 + "px";
+        document.body.appendChild(requin);
+        requin.style.position = "absolute";
+        requin.style.transform = "scaleX(-1)";
+        requin.style.right = 0 + "px";
+        requin.style.top = Math.random() * (window.innerHeight - 150) + "px";
+
+        function deplacerRequin(){
+            if(partieFinie){
+                clearInterval(boucleDeplacement);
+                clearInterval(boucle);
+                return;
+            }
+            gaucheRequin = gaucheRequin + 2;
+            requin.style.right = gaucheRequin + "px";
+            if(gaucheRequin>window.innerWidth){
+            
+            perdre();
+            
+                
+            }
+            if(! requin.isConnected){
+                clearInterval(boucleDeplacement)
+            }
+        }
+    const boucleDeplacement = setInterval(deplacerRequin, 20)
+
+    
+        
+    }
+
+    document.addEventListener("mousemove", (event) => {
+        let sourisX = event.clientX;
+        let sourisY = event.clientY;
+        const requins = document.querySelectorAll(".requin");
+        for (const requin of requins) {
+            const rectRequin = requin.getBoundingClientRect();
+            if((sourisX >rectRequin.left) && (sourisX<rectRequin.right) && (sourisY <rectRequin.bottom) && (sourisY>rectRequin.top)){
+                perdre();
+            }
+        }
+    });
+
+    boucleCreation = setInterval(creerRequin, 2000);
+    }
+
+
+    if(document.getElementById("requin")){
+        tracker()
+    } else if(document.getElementById("fondBlaster")){
+    blaster()
+    }
