@@ -1,5 +1,3 @@
-
-
 html{
     font-size: 100%;
 }
@@ -13,7 +11,16 @@ html{
     transition: opacity 1s ease-in-out;
 }
 
+#sousMarin{
+    position:absolute;
+    width:7vh;
+    pointer-events: none;  /* ne bloque pas les clics */
+    transform: translate(-50%, -50%);  /* centré sous le doigt */
+}
 
+body{
+    touch-action: none;    /* le doigt ne fait plus défiler */
+}
 
 .fond.visible {
     opacity: 1; /*visible*/
@@ -35,12 +42,12 @@ html{
 body,#fond1, #fond2, #fond3, #fondBlaster{
     font-family: "Fredoka", sans-serif;
     margin: 0; /*enlève les marges autour*/
-    cursor: url(../../../public/img/submarine2.png) 16 16, auto;
    
 }
 
 body{
-     overflow-x: hidden
+     overflow-x: hidden;
+     width: 100%;
 }
 
 
@@ -59,9 +66,12 @@ body{
     position: absolute; /*place les collectibles par rapport à son parent, sans cela le déplacement ne marche plus*/
 }
 
-#requin{
+.requin{
     position: absolute; /*place le requin par rapport à son parent, sans cela le déplacement ne marche plus*/
+     width: min(120px, 20vh);
+    height: min(120px, 20vh);
 }
+
 
 #perdu{
     position: absolute;
@@ -113,4 +123,85 @@ body{
     background-image: url(../../../public/img/fond_boucle.jpg);
     background-repeat: repeat-x;
     background-size: auto 100%;
+}
+
+
+.avertissement{
+    background: grey;
+    width: 100%;
+    height: 100%;
+    display: none;
+    
+}
+
+.avertissement h2{
+   color: white;
+   font-family: Arial, Helvetica, sans-serif;
+   -webkit-text-stroke: white;
+   margin: 12vh 9vw;
+}
+
+.avertissement img{
+    display: block;
+    max-width: 100%;
+   margin: 0vh auto;
+}
+
+
+#joistick{
+  display: none;
+    position: absolute;
+    left: 5vh;
+    bottom: 5vh;
+}
+
+#boutonMissile{
+    position: absolute;
+    right: 5vh;
+    bottom: 5vh;
+}
+
+#boutonMissile img{
+    height: 12vh;
+    width: 12vh;
+}
+
+#grosCercle{
+    touch-action: none;
+    background-color: grey;
+    height: 20vh;
+    width: 20vh;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#petitCercle{
+   position: absolute;
+    background-color: rgb(86, 83, 83);
+    height: 15vh;
+    width: 15vh;
+    border-radius: 50%;
+   
+}
+
+@media(orientation: portrait){
+    main{
+        display: none;
+    }
+   .avertissement{
+    display: block;
+   }
+
+ 
+}
+@media (pointer: coarse){
+   #joistick{
+    display: block;
+   }
+}
+
+@media (pointer: fine){
+    body{ cursor: none; }
 }

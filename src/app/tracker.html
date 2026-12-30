@@ -10,23 +10,34 @@
     <link rel="stylesheet" href="../style/css/jeux.css">
 </head>
 <body>
-    <dialog id="perdu">
-      <form method="dialog" >
-         <div id="score"></div>
-         <div id="btn">
-            <a href="tracker.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Rejouez</a>
-            <a href="index.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Quitter</a>
+     <div class="avertissement">
+        <img src="../../public/img/mode-paysage.png" alt="logo téléphone en mode paysage" width="200" height="200">
+        <h2>Veuillez mettre votre appareil en mode paysage</h2>
+     </div>
+    <main>
+        <dialog id="perdu">
+        <form method="dialog" >
+            <div id="score"></div>
+            <div id="btn">
+                <a href="tracker.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Rejouez</a>
+                <a href="index.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Quitter</a>
+            </div>
+        </form>
+        </dialog>
+
+        <img id="sousMarin" src="../../public/img/submarine2.png" alt="sous-marin">
+        <div id="fond1" class="visible fond"></div> 
+        <div id="fond2" class ="fond"></div> 
+        <div id="fond3" class="fond"></div>
+    
+        <span id="compteur">Score : </span>
+        <img id="requin" class="requin" src="../../public/img/shark.svg" alt="un requin" >
+        <div id="joistick">
+            <div id="grosCercle">
+                <div id="petitCercle"></div>
+            </div>
         </div>
-     </form>
-    </dialog>
-
-
-     <div id="fond1" class="visible fond"></div> 
-    <div id="fond2" class ="fond"></div> 
-    <div id="fond3" class="fond"></div>
- 
-    <span id="compteur">Score : </span>
-    <img id="requin" src="../../public/img/shark.svg" alt="un requin" height="120px" width="120px">
+    </main>
     <script src="jeux.js"></script>
 </body>
 </html>

@@ -8,39 +8,46 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style/css/style.css">
-   
 </head>
 <body>
-    <div id="entree">
-        <button id="jouer">Jouer</button>
+    <div id="avertissement">
+        <img src="../../public/img/mode-paysage.png" alt="logo téléphone en mode paysage" width="200" height="200">
+        <h2>Veuillez mettre votre appareil en mode paysage</h2>
     </div>
-    <h1>SEA ADVENTURE</h1>
-    <img src="../../public/img/logo.png" id="logo" alt="logo avec un requin et des vague" width="300px" height="300px">
-  <div id="menu">
-    <button id="buttonChoix" type="button" aria-label="Bouton menant à une boite de dialogue pour choisir son jeux">Choisissez votre jeu</button>
- </div>
-
-
-    <dialog id="pop-up">
-        <form method="dialog">
-         <button type="submit" id="fermerChoix" aria-label="Bouton pour fermer la boite de dialogue">&#10005;</button>
-        </form>
-        <div id="conteneur">
-        <div id="jeux1">
-            <h2>SEA TRACKER</h2>
-            <img id="logoTracker" src="../../public/img/sea_tracker.png" alt="logo du jeux sea tracker avec le megalodon, le sous marin et les collactible" width="150px" height="150px">
-           <p>Un jeu dont le but est de ramasser le plus de collectible..Mais attention le mégalodon fera tout pour vous en empêcher et ira de plus en plus vite.</p>
-            <a href="tracker.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Sea Tracker</a>
+    <main>
+        <div id="entree">
+            <button id="jouer">Jouer</button>
         </div>
 
-        <div id="jeux2">
-            <h2>SEA BLASTER</h2>
-            <img id="logoBlaster" src="../../public/img/sea_blaster.png" alt="logo du jeux sea blaster avec le mégalodon et le sous marin qui tire des torpilles" width="150px" height="150px">
-            <p>Un jeu dont le but sera de tuer le plus de mégalodon grâce à vos torpilles.</p>
-            <a href="blaster.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Blaster">Sea Blaster</a>
+        <h1>SEA ADVENTURE</h1>
+        <img src="../../public/img/logo.png" id="logo" alt="logo avec un requin et des vagues" >
+
+        <div id="menu">
+            <button id="buttonChoix" type="button" aria-label="Bouton menant à une boite de dialogue pour choisir son jeu">Choisissez votre jeu</button>
         </div>
-        </div>
-    </dialog>
+
+        <dialog id="pop-up">
+            <form method="dialog">
+                <button type="submit" id="fermerChoix" aria-label="Bouton pour fermer la boite de dialogue">&#10005;</button>
+            </form>
+
+            <div id="conteneur">
+                <div id="jeux1">
+                    <h2>SEA TRACKER</h2>
+                    <img id="logoTracker" src="../../public/img/sea_tracker.png" alt="logo du jeu sea tracker avec le mégalodon, le sous-marin et les collectibles" width="150px" height="150px">
+                    <p>Un jeu dont le but est de ramasser le plus de collectibles... Mais attention, le requin fera tout pour vous en empêcher et ira de plus en plus vite.</p>
+                    <a href="tracker.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Sea Tracker</a>
+                </div>
+
+                <div id="jeux2">
+                    <h2>SEA BLASTER</h2>
+                    <img id="logoBlaster" src="../../public/img/sea_blaster.png" alt="logo du jeu sea blaster avec le mégalodon et le sous-marin qui tire des torpilles" width="150px" height="150px">
+                    <p>Un jeu dont le but sera de tuer le plus de requins grâce à vos torpilles.</p>
+                    <a href="blaster.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Blaster">Sea Blaster</a>
+                </div>
+            </div>
+        </dialog>
+    </main>
     <script src="app.js"></script>
 </body>
 </html>

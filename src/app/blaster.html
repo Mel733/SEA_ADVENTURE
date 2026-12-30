@@ -10,19 +10,35 @@
     <link rel="stylesheet" href="../style/css/jeux.css">
 </head>
 <body>
-    <dialog id="perdu">
-      <form method="dialog" >
-         <div id="score"></div>
-         <div id="btn">
-            <a href="blaster.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Rejouez</a>
-            <a href="index.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Quitter</a>
-        </div>
-     </form>
-    </dialog>
+      <div class="avertissement">
+        <img src="../../public/img/mode-paysage.png" alt="logo téléphone en mode paysage" width="200" height="200">
+        <h2>Veuillez mettre votre appareil en mode paysage</h2>
+     </div>
+    <main>
+        <dialog id="perdu">
+        <form method="dialog" >
+            <div id="score"></div>
+            <div id="btn">
+                <a href="blaster.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Rejouez</a>
+                <a href="index.html" class="btn-jeux" aria-label="Bouton menant au jeu Sea Tracker">Quitter</a>
+            </div>
+        </form>
+        </dialog>
 
-    
-    <div id="fondBlaster" class="fond visible"></div>
-    <span id="compteur">Score :</span>
+        <img id="sousMarin" src="../../public/img/submarine2.png" alt="sous-marin">
+        <div id="fondBlaster" class="fond visible"></div>
+        <span id="compteur">Score :</span>
+        <div id="joistick">
+            <div id="grosCercle">
+                <div id="petitCercle"></div>
+            </div>
+        </div>
+        <div id="boutonMissile">
+          <div id="grosCercle">
+             <img src="../../public/img/missile.png" alt="logo d'un missile">
+          </div>
+        </div>
+    </main>
     <script src="jeux.js"></script>
 </body>
 </html>
