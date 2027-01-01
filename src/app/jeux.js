@@ -66,7 +66,7 @@ function trackerJeu() {
             musique_perdu.play();
             perdu.showModal();
             document.body.style.cursor = "pointer"
-            score.textContent = "Perdu ton score est de " + point;
+            score.textContent = "Perdu, ton score est de " + point;
             score.style.color = "white";
         }
     }
@@ -74,9 +74,9 @@ function trackerJeu() {
 
     function tracker() {
         if (enPause) {
-            return;
+            return; //si en pause, on arrête la fonction
         }
-        sourisX = sourisX + directionX * 8; //la vitesse
+        sourisX = sourisX + directionX * 8; //la vitesse de déplacement sur mobile
         sourisY = sourisY + directionY * 8;
         sourisX = Math.max(0, Math.min(sourisX, window.innerWidth - sous_marin.offsetWidth));
         sourisY = Math.max(0, Math.min(sourisY, window.innerHeight - sous_marin.offsetHeight));
@@ -101,7 +101,7 @@ function trackerJeu() {
 
 
     document.addEventListener("mousemove", (event) => {
-        sourisX = event.clientX;
+        sourisX = event.clientX; //pour ordi
         sourisY = event.clientY;
     })
 
@@ -115,7 +115,7 @@ function trackerJeu() {
         if (point > 30) {
             compteurTracker.textContent = ("Score : " + point);
             fondNiveau3.classList.add("visible")
-            collectible.src = `../../public/asset/img/piece-de-monnaie.png`;
+            collectible.src = `../../public/img/piece-de-monnaie.png`;
             vitesse = 0.15
         } else if (point > 20) {
             compteurTracker.textContent = ("Score : " + point);
@@ -203,7 +203,8 @@ function blaster() {
     const boucleBlaster = setInterval(deplacerSous_marin, 20)
 
 
-    function tirer(departX, departY) {
+    function tirer(departX, departY) { 
+       
         tire.volume = 0.2;
         tire.play();
         const missile = document.createElement("img");
@@ -211,7 +212,7 @@ function blaster() {
         missile.src = `../../public/img/torpille.png`;
         missile.alt = "image d'une torpille";
 
-        missile.style.position = "absolute";
+        missile.style.position = "fixed";
         missile.style.left = departX + "px";
         missile.style.top = departY + "px";
         document.body.appendChild(missile);
@@ -256,7 +257,7 @@ function blaster() {
                         if (point > 100) {
                             boucleCreation = setInterval(creerRequin, 200);
                         }
-                        if (point > 75) {
+                        else if (point > 75) {
                             boucleCreation = setInterval(creerRequin, 250);
                         } else if (point > 45) {
                             boucleCreation = setInterval(creerRequin, 300);
@@ -284,10 +285,14 @@ function blaster() {
     }
 
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("pointerdown", (event) => { //on appuie
+        if(event.pointerType !== "mouse"){
+            return;
+        }
         if (partieFinie || enPause) {
             return;
         }
+     
         tirer(event.clientX, event.clientY);
     });
 
@@ -351,17 +356,18 @@ function blaster() {
   
    const boutonMissile = document.getElementById("boutonMissile");
 
-   boutonMissile.addEventListener("pointerdown", (event) => {
+   boutonMissile.addEventListener("pointerdown", (event) => {  //pour le bouton sur tactile
+  
             if (partieFinie || enPause) {
                 return;
             }
-            if (event.pointerType !== "mouse") {
+            if (event.pointerType == "mouse") { //on vérifie si c'est une souris
                 return;
             }
             tirer(sourisX, sourisY)
         })
 
-    document.addEventListener("pointermove", (event) => {
+    document.addEventListener("pointermove", (event) => { //version ordi
         if (event.pointerType !== "mouse") {
             return;
         }
@@ -370,17 +376,19 @@ function blaster() {
         const requins = document.querySelectorAll(".requin");
         for (const requin of requins) {
             const rectRequin = requin.getBoundingClientRect();
-            if ((sourisX > rectRequin.left) && (sourisX < rectRequin.right) && (sourisY < rectRequin.bottom) && (sourisY > rectRequin.top)) {
+            const zoneSous_marin = sous_marin.getBoundingClientRect();
+            if ((zoneSous_marin.right > rectRequin.left) && (zoneSous_marin.left > rectRequin.right) && (zoneSous_marin.top < rectRequin.bottom) && (zoneSous_marin.bottom < rectRequin.top)) {
                 perdre();
             }
         }
     });
 
     boucleCreation = setInterval(creerRequin, 2000);
+   
 }
 
 
-const grosCercle = document.getElementById("grosCercle");
+const grosCercle = document.querySelector(".grosCercle");
 const petitCercle = document.getElementById("petitCercle");
 const sous_marin = document.getElementById("sousMarin");
 let cercleY = 0;
@@ -389,17 +397,16 @@ let directionX = 0;
 let directionY = 0;
 
 
-function joistick(event) {
-    cercleX = event.clientX;//clientX est la position du doigt ou de la souris sur le cercle
+function joistick(event) { //animation du joystick
+    cercleX = event.clientX;//clientX est la position horizontale du doigt ou de la souris dans la fenêtre
     cercleY = event.clientY;
     const zone = grosCercle.getBoundingClientRect(); //la zone du gros cercle
-    const centreX = zone.left + zone.width / 2; //on calcule son centre à l'horizontale avec la gauche et le haut /2
-    const centreY = zone.top + zone.height / 2; //pareil mais verticale
-    let ecartX = cercleX - centreX; //on calcule l'écart entre le cercle et son centre
+    const centreX = zone.left + zone.width / 2; //on calcule son centre à l'horizontale : la gauche + la largeur / 2
+    const centreY = zone.top + zone.height / 2; //pareil mais à la verticale
+    let ecartX = cercleX - centreX; //on calcule l'écart entre le doigt (ou la souris) et le centre du cercle
     let ecartY = cercleY - centreY;
-    const rayon = zone.width / 2; //on calcule le rayon de la largeur de la zone du grosCercle
-    let distance = Math.hypot(ecartX, ecartY);//calcule la racine carrée de la différence entre les deux écarts
-
+    const rayon = zone.width / 2; //le rayon est la moitié de la largeur du grosCercle
+    let distance = Math.hypot(ecartX, ecartY);//calcule la distance entre le doigt et le centre (Pythagore)
     if (distance > rayon) { //si la distance est supérieure au rayon
         ecartX = ecartX / distance * rayon; // on met à jour la variable
         ecartY = ecartY / distance * rayon;
@@ -421,7 +428,7 @@ function lacher() {
 
 
 grosCercle.addEventListener("pointermove", (event) => {
-    joistick(event)
+    joistick(event) //on appelle la fonction lors de l'utilisation du gros cercle
 });
 
 grosCercle.addEventListener("pointerup", () => {

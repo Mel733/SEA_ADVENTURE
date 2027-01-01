@@ -142,12 +142,12 @@ p{
 
 #jouer{
     top: 60vh;
-    left: 70vh;
+    left: 80vh;
 }
 #buttonChoix{
    
      top: 60vh;
-    left: 70vh;
+    left: 80vh;
 }
 
 
@@ -162,11 +162,14 @@ p{
 }
 
 #avertissement{
+    position: fixed; /*fixe, collé à l'écran*/
+    top: 0; /*commence en haut à gauche*/
+    left: 0;
     background: grey;
-    width: 100%;
+    width: 100%; /*prend toute la page*/
     height: 100%;
     display: none;
-    z-index: 10;
+    z-index: 10; /*se met au-dessus des autres éléménts*/
     
 }
 
@@ -190,6 +193,9 @@ p{
     }
    #avertissement{
     display: block;
+     position: fixed;
+    top: 0;
+    left: 0;
    }
 
   

@@ -1,5 +1,6 @@
 html{
     font-size: 100%;
+   
 }
 
 .fond{
@@ -19,7 +20,11 @@ html{
 }
 
 body{
+    overflow-y: hidden;
     touch-action: none;    /* le doigt ne fait plus défiler */
+     -webkit-user-select: none; /* Safari */
+  -ms-user-select: none;     /* IE 10 et 11 */
+  user-select: none;         /* Standard (Chrome, Firefox, Edge) */
 }
 
 .fond.visible {
@@ -159,6 +164,8 @@ body{
     position: absolute;
     right: 5vh;
     bottom: 5vh;
+    display: none;
+   
 }
 
 #boutonMissile img{
@@ -166,7 +173,7 @@ body{
     width: 12vh;
 }
 
-#grosCercle{
+.grosCercle{
     touch-action: none;
     background-color: grey;
     height: 20vh;
@@ -178,7 +185,7 @@ body{
 }
 
 #petitCercle{
-   position: absolute;
+  position: relative;
     background-color: rgb(86, 83, 83);
     height: 15vh;
     width: 15vh;
@@ -192,14 +199,20 @@ body{
     }
    .avertissement{
     display: block;
+    position: fixed;
+    z-index: 10;
+     top: 0;
+    left: 0;
    }
 
+  
  
 }
 @media (pointer: coarse){
-   #joistick{
+   #joistick, #boutonMissile{
     display: block;
    }
+   
 }
 
 @media (pointer: fine){
